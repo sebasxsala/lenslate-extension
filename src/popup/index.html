@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lenslate</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="shell" aria-live="polite">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Image translation</p>
+          <h1>Lenslate</h1>
+        </div>
+        <span class="mark" aria-label="Lenslate logo" role="img">
+          <span class="mark-glyph" aria-hidden="true"></span>
+        </span>
+      </header>
+
+      <section class="panel">
+        <button class="button button-primary" id="start-selection" type="button">
+          <span>Translate selected area</span>
+          <span class="button-icon" aria-hidden="true">↗</span>
+        </button>
+        <button class="button button-secondary" id="clear-overlays" type="button">
+          Clear overlays
+        </button>
+      </section>
+
+      <p class="status" id="status">Ready.</p>
+    </main>
+  </body>
+</html>
