@@ -1,0 +1,10 @@
+<svg width="920" height="520" viewBox="0 0 920 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="520" rx="34" fill="#111311"/>
+  <rect x="28" y="28" width="864" height="464" rx="24" fill="#181917" stroke="#34332F"/>
+  <circle cx="810" cy="86" r="9" fill="#D95D2D"/>
+  <text x="84" y="155" fill="#F4F4F1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="62" font-weight="760">Hello from an image</text>
+  <text x="84" y="245" fill="#B8B5AE" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="34" font-weight="520">Select this region with Lenslate</text>
+  <text x="84" y="322" fill="#F4F4F1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="42" font-weight="680">The OCR should detect this text.</text>
+  <rect x="84" y="378" width="260" height="58" rx="14" fill="#F4F4F1"/>
+  <text x="116" y="417" fill="#111311" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="26" font-weight="700">Try translation</text>
+</svg>
