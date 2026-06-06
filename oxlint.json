@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn",
+    "style": "warn"
+  },
+  "env": {
+    "browser": true,
+    "webextensions": true
+  },
+  "ignorePatterns": ["dist", "node_modules"]
+}
