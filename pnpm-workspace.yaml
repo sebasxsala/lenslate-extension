@@ -1,0 +1,5 @@
+allowBuilds:
+  lefthook: true
+  tesseract.js: true
+minimumReleaseAgeExclude:
+  - "@types/chrome@0.1.43"

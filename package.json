@@ -1,0 +1,32 @@
+{
+  "name": "lenslate-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint .",
+    "format": "oxfmt --config .oxfmtrc.json .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run test:e2e",
+    "prepare": "lefthook install"
+  },
+  "dependencies": {
+    "@crxjs/vite-plugin": "^2.4.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/chrome": "^0.1.43",
+    "lefthook": "^2.1.9",
+    "oxfmt": "^0.53.0",
+    "oxlint": "^1.68.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8"
+  },
+  "packageManager": "pnpm@11.5.2"
+}
