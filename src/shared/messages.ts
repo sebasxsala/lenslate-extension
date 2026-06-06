@@ -1,6 +1,31 @@
 export const START_SELECTION = "START_SELECTION";
 export const CLEAR_OVERLAYS = "CLEAR_OVERLAYS";
+export const TOGGLE_OVERLAYS = "TOGGLE_OVERLAYS";
 export const AREA_SELECTED = "AREA_SELECTED";
 export const CAPTURE_SELECTED_AREA = "CAPTURE_SELECTED_AREA";
+export const GET_TRANSLATION_CACHE = "GET_TRANSLATION_CACHE";
+export const SET_TRANSLATION_CACHE = "SET_TRANSLATION_CACHE";
+export const CLEAR_TRANSLATION_CACHE = "CLEAR_TRANSLATION_CACHE";
 export const OCR_COMPLETED = "OCR_COMPLETED";
 export const ERROR = "ERROR";
+
+const CONTENT_SCRIPT_MESSAGE_TYPES = new Set<string>([
+  START_SELECTION,
+  CLEAR_OVERLAYS,
+  TOGGLE_OVERLAYS,
+]);
+
+const BACKGROUND_MESSAGE_TYPES = new Set<string>([
+  CAPTURE_SELECTED_AREA,
+  GET_TRANSLATION_CACHE,
+  SET_TRANSLATION_CACHE,
+  CLEAR_TRANSLATION_CACHE,
+]);
+
+export function isContentScriptMessage(type: string): boolean {
+  return CONTENT_SCRIPT_MESSAGE_TYPES.has(type);
+}
+
+export function isBackgroundMessage(type: string): boolean {
+  return BACKGROUND_MESSAGE_TYPES.has(type);
+}

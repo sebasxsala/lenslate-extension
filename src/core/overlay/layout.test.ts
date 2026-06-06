@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapOcrBoxToDocumentRect } from "./overlay";
+import { getReadableFontSize, mapOcrBoxToDocumentRect } from "./layout";
 
 describe("mapOcrBoxToDocumentRect", () => {
   it("scales OCR crop pixels onto the selected document rectangle", () => {
@@ -15,5 +15,12 @@ describe("mapOcrBoxToDocumentRect", () => {
       width: 60,
       height: 20,
     });
+  });
+});
+
+describe("getReadableFontSize", () => {
+  it("clamps font size between readable bounds", () => {
+    expect(getReadableFontSize(8)).toBe(10);
+    expect(getReadableFontSize(100, 14)).toBe(18);
   });
 });

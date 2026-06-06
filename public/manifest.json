@@ -2,7 +2,11 @@
   "manifest_version": 3,
   "name": "Lenslate",
   "description": "Translate text inside selected image regions with local OCR and lightweight overlays.",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
   "action": {
     "default_popup": "src/popup/index.html",
     "default_title": "Lenslate"
@@ -23,5 +27,11 @@
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
   },
-  "permissions": ["activeTab"]
+  "permissions": ["activeTab", "storage"],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }

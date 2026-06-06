@@ -1,5 +1,7 @@
 export const EXTENSION_RUNTIME_UNAVAILABLE_MESSAGE =
   "Preview mode: load dist as a Chrome extension to use selection, OCR, and overlays.";
+export const CONTENT_SCRIPT_UNAVAILABLE_MESSAGE =
+  "Open or reload a normal webpage, then try again. Lenslate cannot run on Chrome internal pages.";
 
 type PopupChromeApi = {
   tabs?: {
@@ -17,4 +19,14 @@ export function hasPopupTabsApi(chromeApi: unknown): chromeApi is typeof chrome 
   return (
     typeof candidate.tabs?.query === "function" && typeof candidate.tabs.sendMessage === "function"
   );
+}
+
+export function getPopupErrorMessage(error: unknown): string {
+  const message = error instanceof Error ? error.message : "Lenslate failed unexpectedly.";
+
+  if (message.includes("Receiving end does not exist")) {
+    return CONTENT_SCRIPT_UNAVAILABLE_MESSAGE;
+  }
+
+  return message;
 }

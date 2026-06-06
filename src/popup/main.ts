@@ -1,10 +1,16 @@
 import "./styles.css";
-import { CLEAR_OVERLAYS, START_SELECTION } from "../shared/messages";
+import { CLEAR_OVERLAYS, START_SELECTION, TOGGLE_OVERLAYS } from "../shared/messages";
 import type { ExtensionMessage, ExtensionResponse } from "../shared/types";
-import { EXTENSION_RUNTIME_UNAVAILABLE_MESSAGE, hasPopupTabsApi } from "./runtime";
+import {
+  EXTENSION_RUNTIME_UNAVAILABLE_MESSAGE,
+  getPopupErrorMessage,
+  hasPopupTabsApi,
+} from "./runtime";
 
 const startButton = getElement<HTMLButtonElement>("start-selection");
+const toggleButton = getElement<HTMLButtonElement>("toggle-overlays");
 const clearButton = getElement<HTMLButtonElement>("clear-overlays");
+const optionsButton = getElement<HTMLButtonElement>("open-options");
 const statusElement = getElement<HTMLParagraphElement>("status");
 
 if (!hasPopupTabsApi(globalThis.chrome)) {
@@ -19,6 +25,13 @@ startButton.addEventListener("click", () => {
   });
 });
 
+toggleButton.addEventListener("click", () => {
+  void withBusyState(toggleButton, "Toggling overlays.", async () => {
+    const response = await sendMessageToActiveTab<{ visible: boolean }>({ type: TOGGLE_OVERLAYS });
+    setStatus(response.visible ? "Overlays visible." : "Overlays hidden.");
+  });
+});
+
 clearButton.addEventListener("click", () => {
   void withBusyState(clearButton, "Clearing overlays.", async () => {
     await sendMessageToActiveTab({ type: CLEAR_OVERLAYS });
@@ -26,7 +39,16 @@ clearButton.addEventListener("click", () => {
   });
 });
 
-async function sendMessageToActiveTab(message: ExtensionMessage): Promise<void> {
+optionsButton.addEventListener("click", () => {
+  if (hasPopupTabsApi(globalThis.chrome)) {
+    void globalThis.chrome.runtime.openOptionsPage();
+    window.close();
+  }
+});
+
+async function sendMessageToActiveTab<T = null>(
+  message: ExtensionMessage,
+): Promise<T> {
   if (!hasPopupTabsApi(globalThis.chrome)) {
     throw new Error(EXTENSION_RUNTIME_UNAVAILABLE_MESSAGE);
   }
@@ -37,10 +59,12 @@ async function sendMessageToActiveTab(message: ExtensionMessage): Promise<void> 
     throw new Error("No active tab found.");
   }
 
-  const response = (await globalThis.chrome.tabs.sendMessage(tab.id, message)) as ExtensionResponse;
+  const response = (await globalThis.chrome.tabs.sendMessage(tab.id, message)) as ExtensionResponse<T>;
   if (!response.ok) {
     throw new Error(response.error);
   }
+
+  return response.data;
 }
 
 async function withBusyState(
@@ -55,7 +79,7 @@ async function withBusyState(
   try {
     await action();
   } catch (error) {
-    setStatus(error instanceof Error ? error.message : "Lenslate failed unexpectedly.");
+    setStatus(getPopupErrorMessage(error));
   } finally {
     delete button.dataset.loading;
     setButtonsDisabled(false);
@@ -64,7 +88,9 @@ async function withBusyState(
 
 function setButtonsDisabled(disabled: boolean): void {
   startButton.disabled = disabled;
+  toggleButton.disabled = disabled;
   clearButton.disabled = disabled;
+  optionsButton.disabled = disabled;
 }
 
 function setStatus(message: string): void {

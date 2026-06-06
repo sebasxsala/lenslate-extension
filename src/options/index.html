@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lenslate — Options</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main class="shell" aria-live="polite">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Settings</p>
+          <h1>Lenslate</h1>
+        </div>
+        <span class="mark" aria-label="Lenslate logo" role="img">
+          <span class="mark-glyph" aria-hidden="true"></span>
+        </span>
+      </header>
+
+      <form class="form" id="settings-form">
+        <section class="panel">
+          <h2 class="section-title">Languages</h2>
+
+          <label class="field">
+            <span>Source language</span>
+            <select id="source-language" name="sourceLanguage">
+              <option value="auto">Auto</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh">Chinese</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Target language</span>
+            <select id="target-language" name="targetLanguage">
+              <option value="es">Spanish</option>
+              <option value="en">English</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh">Chinese</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>OCR language (Tesseract)</span>
+            <select id="ocr-language" name="ocrLanguage">
+              <option value="eng">English (eng)</option>
+              <option value="spa">Spanish (spa)</option>
+              <option value="jpn">Japanese (jpn)</option>
+              <option value="kor">Korean (kor)</option>
+              <option value="chi_sim">Simplified Chinese</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">Interface</h2>
+
+          <label class="field field-checkbox">
+            <input id="hover-toolbar-enabled" name="hoverToolbarEnabled" type="checkbox" />
+            <span>Show toolbar on image hover</span>
+          </label>
+
+          <label class="field">
+            <span>Minimum image size (px)</span>
+            <input id="min-image-size" name="minImageSize" type="number" min="50" max="800" step="10" />
+          </label>
+
+          <label class="field">
+            <span>Default font size</span>
+            <input id="default-font-size" name="defaultFontSize" type="number" min="10" max="28" step="1" />
+          </label>
+
+          <label class="field field-checkbox">
+            <input id="debug" name="debug" type="checkbox" />
+            <span>Enable debug logs</span>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">Cache</h2>
+          <p class="hint">
+            Translations are stored locally in IndexedDB so the same image is not reprocessed.
+          </p>
+          <button class="button button-secondary" id="clear-cache" type="button">
+            Clear translation cache
+          </button>
+        </section>
+
+        <div class="actions">
+          <button class="button button-primary" type="submit">Save changes</button>
+        </div>
+      </form>
+
+      <p class="status" id="status">Loading options...</p>
+    </main>
+  </body>
+</html>
